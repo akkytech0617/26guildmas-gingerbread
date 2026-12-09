@@ -1,0 +1,249 @@
+:root {
+  color-scheme: dark;
+  --ink: #f5e9d7;
+  --muted: #c5b4aa;
+  --copper: #e4ac82;
+  --line: #674e4b;
+  --night: #151319;
+  --panel: #221a23;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--night);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 16%, #332230 0, transparent 58%),
+    linear-gradient(180deg, #1d1820, var(--night) 76%);
+}
+
+.postcard {
+  width: min(100% - 32px, 1040px);
+  margin: auto;
+  padding: 24px 0 20px;
+}
+
+.masthead,
+figcaption,
+.eyebrow,
+.colophon {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.masthead,
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  color: var(--muted);
+}
+
+.masthead > span:last-child { text-align: right; }
+
+.ornament { color: var(--copper); }
+
+.intro {
+  text-align: center;
+  padding: clamp(22px, 4vw, 46px) 0 clamp(22px, 3vw, 36px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--copper);
+  letter-spacing: 0.19em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+  line-height: 0.99;
+  letter-spacing: -0.07em;
+  font-weight: 400;
+}
+
+h1 em {
+  color: var(--copper);
+  font-weight: inherit;
+}
+
+.intro > p:last-child {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: clamp(0.97rem, 2vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.scene {
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 12px 44px #0b080d70;
+}
+
+.scene-window {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #171e34;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.scene-message {
+  position: absolute;
+  inset: 50% 12px auto;
+  margin: 0;
+  transform: translateY(-50%);
+  color: var(--ink);
+  text-align: center;
+}
+
+figcaption {
+  padding: 10px 8px 5px;
+  color: var(--muted);
+}
+
+figcaption > span:first-child { color: var(--ink); }
+
+#motion {
+  min-height: 44px;
+  margin: -7px -3px -4px 0;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+#motion:hover,
+#motion[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+#motion[aria-pressed="true"] { background: #3a2934; }
+
+#motion:disabled { cursor: default; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.controls h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.controls p {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.direction-pad {
+  display: flex;
+  gap: 8px;
+}
+
+.direction-pad button {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid #9c7264;
+  border-radius: 4px;
+  padding: 0;
+  background: #3a2934;
+  color: var(--ink);
+  font: 1.42rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .direction-pad button:not(:disabled):hover { background: #4a3440; }
+}
+
+.direction-pad button[data-held],
+.direction-pad button:active {
+  background: var(--copper);
+  color: var(--night);
+}
+
+.direction-pad button:focus-visible,
+#motion:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.direction-pad button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.colophon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.colophon p { margin: 0; }
+.colophon > span { flex: 1; border-bottom: 1px solid var(--line); }
+
+@media (min-width: 640px) {
+  .postcard { width: min(100% - 64px, 1040px); padding-top: 28px; }
+  .masthead, figcaption, .eyebrow, .colophon { font-size: 0.72rem; }
+  .scene { padding: 7px; }
+  .controls { margin-top: 20px; padding: 12px 16px; }
+}

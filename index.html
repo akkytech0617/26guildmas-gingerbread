@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A little Christmas Eve walk through a lantern-lit gingerbread village.">
+  <meta name="theme-color" content="#151319">
+  <title>Gingerbread Afterglow</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main class="postcard">
+    <header class="heading">
+      <div class="masthead">
+        <span><span class="ornament" aria-hidden="true">✦</span> The Winter Post</span>
+        <span>No. 01 <span aria-hidden="true">/</span> Christmas Eve</span>
+      </div>
+      <div class="intro">
+        <p class="eyebrow">An interactive winter postcard</p>
+        <h1>Gingerbread <em>Afterglow</em></h1>
+        <p>Take Ginger for a stroll while the village lights are still on.</p>
+      </div>
+    </header>
+
+    <figure class="scene">
+      <div class="scene-window">
+        <canvas id="village" width="960" height="540" role="img"
+          aria-label="A pixel-art gingerbread village at night, with glowing cottages, fir trees and a snow-covered lane.">
+          Your browser does not support the village canvas.
+        </canvas>
+        <p id="scene-message" class="scene-message" hidden></p>
+        <noscript><p class="scene-message">Enable JavaScript to visit the village.</p></noscript>
+      </div>
+      <figcaption>
+        <span><span class="ornament" aria-hidden="true">✧</span> Sugarpine Lane</span>
+        <button type="button" id="motion" aria-pressed="false" disabled>Pause animation</button>
+      </figcaption>
+    </figure>
+
+    <section class="controls" aria-labelledby="controls-title">
+      <div>
+        <h2 id="controls-title">Take a walk</h2>
+        <p id="walk-instructions">Hold the left or right arrow key, or click or tap the scene to pick a spot.</p>
+      </div>
+      <div class="direction-pad" role="group" aria-label="Walking controls" aria-describedby="walk-instructions">
+        <button type="button" data-direction="-1" aria-label="Walk left" disabled><span aria-hidden="true">←</span></button>
+        <button type="button" data-direction="1" aria-label="Walk right" disabled><span aria-hidden="true">→</span></button>
+      </div>
+      <p id="walk-location" class="visually-hidden" role="status"></p>
+    </section>
+
+    <footer class="colophon">
+      <span aria-hidden="true"></span>
+      <p>Warm wishes from Sugarpine <span class="ornament" aria-hidden="true">✦</span></p>
+      <span aria-hidden="true"></span>
+    </footer>
+  </main>
+</body>
+</html>
