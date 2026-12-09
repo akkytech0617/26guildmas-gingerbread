@@ -25,12 +25,11 @@ body {
 .postcard {
   width: min(100% - 32px, 1040px);
   margin: auto;
-  padding: 24px 0 20px;
+  padding: 12px 0 16px;
 }
 
-.masthead,
+.edition,
 figcaption,
-.eyebrow,
 .colophon {
   font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
   font-size: 0.65rem;
@@ -49,30 +48,15 @@ figcaption {
 
 .masthead {
   border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
-  color: var(--muted);
-}
-
-.masthead > span:last-child { text-align: right; }
-
-.ornament { color: var(--copper); }
-
-.intro {
-  text-align: center;
-  padding: clamp(22px, 4vw, 46px) 0 clamp(22px, 3vw, 36px);
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  color: var(--copper);
-  letter-spacing: 0.19em;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
-  line-height: 0.99;
-  letter-spacing: -0.07em;
+  font-size: clamp(1.25rem, 3.05vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
   font-weight: 400;
 }
 
@@ -81,12 +65,12 @@ h1 em {
   font-weight: inherit;
 }
 
-.intro > p:last-child {
-  margin: 16px 0 0;
+.edition {
   color: var(--muted);
-  font-size: clamp(0.97rem, 2vw, 1.2rem);
-  line-height: 1.5;
+  text-align: right;
 }
+
+.ornament { color: var(--copper); }
 
 .scene {
   margin: 0;
@@ -122,7 +106,7 @@ canvas {
 }
 
 figcaption {
-  padding: 10px 8px 5px;
+  padding: 0 8px;
   color: var(--muted);
 }
 
@@ -130,7 +114,7 @@ figcaption > span:first-child { color: var(--ink); }
 
 #motion {
   min-height: 44px;
-  margin: -7px -3px -4px 0;
+  margin-right: -3px;
   padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -157,7 +141,7 @@ figcaption > span:first-child { color: var(--ink); }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 12px;
   padding: 12px;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -175,6 +159,12 @@ figcaption > span:first-child { color: var(--ink); }
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--muted);
+}
+
+.controls .tagline {
+  margin-bottom: 4px;
+  font: 1rem/1.35 Georgia, 'Times New Roman', serif;
+  color: var(--ink);
 }
 
 .direction-pad {
@@ -242,8 +232,8 @@ figcaption > span:first-child { color: var(--ink); }
 .colophon > span { flex: 1; border-bottom: 1px solid var(--line); }
 
 @media (min-width: 640px) {
-  .postcard { width: min(100% - 64px, 1040px); padding-top: 28px; }
-  .masthead, figcaption, .eyebrow, .colophon { font-size: 0.72rem; }
+  .postcard { width: min(100% - 64px, 1040px); padding-top: 16px; }
+  .edition, figcaption, .colophon { font-size: 0.72rem; }
   .scene { padding: 7px; }
-  .controls { margin-top: 20px; padding: 12px 16px; }
+  .controls { padding: 12px 16px; }
 }
